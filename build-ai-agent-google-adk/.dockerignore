@@ -1,0 +1,24 @@
+# macOS AppleDouble sidecar files (created on non-HFS/external volumes).
+._*
+.DS_Store
+
+# Keep the image small and secret-free.
+.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Never bake secrets into the image — set these as Lambda env vars instead.
+.env
+._.env
+*/.env
+
+# ADK / tooling local state
+**/.adk/
+.git/
+.gitignore
+README.md
+Dockerfile
+.dockerignore
+deploy.sh

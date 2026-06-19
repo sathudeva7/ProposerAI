@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+/* ── Design tokens ──────────────────────────────────────────────────────── */
+@theme {
+  --color-ink: #1b2430;
+  --color-paper: #ffffff;
+  --color-workspace: #e7eaef;
+  --color-rail: #14233b;
+  --color-rail-soft: #1d3052;
+  --color-rail-line: #2a3e5f;
+  --color-muted: #5d6b7a;
+  --color-muted-soft: #8995a3;
+  --color-accent: #e0a33e;
+  --color-accent-ink: #c98a28;
+  --color-line: #e3e7ec;
+
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html,
+body {
+  height: 100%;
+}
+body {
+  background: var(--color-workspace);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Mono micro-label used for eyebrows / step markers */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* ── The paper sheet (signature element) ────────────────────────────────── */
+.sheet {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  background: var(--color-paper);
+  border: 1px solid #dfe3e9;
+  border-radius: 4px;
+  box-shadow:
+    0 1px 2px rgba(20, 35, 59, 0.04),
+    0 18px 40px -24px rgba(20, 35, 59, 0.28);
+}
+
+/* ── Proposal document styling (Tiptap + preview + print share this) ─────── */
+.proposal-doc {
+  color: #232c38;
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+.proposal-doc h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 2.1rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.6rem;
+  color: #16202c;
+  border-bottom: 2px solid var(--color-accent);
+}
+.proposal-doc h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 1.9rem 0 0.6rem;
+  color: #16202c;
+}
+.proposal-doc h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 1.1rem 0 0.4rem;
+  color: #2c3744;
+}
+.proposal-doc p {
+  margin: 0.55rem 0;
+}
+.proposal-doc ul,
+.proposal-doc ol {
+  margin: 0.55rem 0 0.55rem 1.3rem;
+}
+.proposal-doc ul {
+  list-style: disc;
+}
+.proposal-doc ol {
+  list-style: decimal;
+}
+.proposal-doc strong {
+  font-weight: 600;
+  color: #16202c;
+}
+.proposal-doc a {
+  color: var(--color-accent-ink);
+  text-decoration: underline;
+}
+.proposal-doc table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.9rem 0;
+  font-size: 0.85rem;
+}
+.proposal-doc th,
+.proposal-doc td {
+  border: 1px solid #d7dde4;
+  padding: 0.5rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+}
+.proposal-doc th {
+  background: #f3f5f8;
+  font-weight: 600;
+  color: #16202c;
+}
+.proposal-doc .selectedCell {
+  background: #fbf2dd;
+}
+.proposal-doc .column-resize-handle {
+  background: var(--color-accent);
+  width: 3px;
+  position: absolute;
+  right: -2px;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+.proposal-doc:focus {
+  outline: none;
+}
+
+/* ── Motion ─────────────────────────────────────────────────────────────── */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.animate-rise {
+  animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-fade {
+  animation: fade 0.4s ease both;
+}
+.animate-draw {
+  transform-origin: left;
+  animation: draw 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+}
+.animate-float {
+  animation: floaty 6s ease-in-out infinite;
+}
+
+/* Thin, quiet scrollbars inside panes */
+.thin-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(20, 35, 59, 0.18);
+  border-radius: 8px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-fade,
+  .animate-draw,
+  .animate-float {
+    animation: none;
+  }
+  .animate-draw {
+    transform: none;
+  }
+}
+
+@media print {
+  .proposal-doc table,
+  .proposal-doc tr,
+  .proposal-doc li,
+  .proposal-doc h1,
+  .proposal-doc h2,
+  .proposal-doc h3 {
+    break-inside: avoid;
+  }
+}

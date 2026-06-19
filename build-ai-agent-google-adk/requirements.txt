@@ -2,3 +2,5 @@ google-adk
 python-dotenv
 mcp
 pytrends
+fastapi
+uvicorn[standard]

@@ -1,0 +1,8 @@
+# OS / editor junk
+.DS_Store
+._*
+*.swp
+
+# Env files (belt-and-suspenders; subfolders also ignore these)
+**/.env
+**/.env.local
