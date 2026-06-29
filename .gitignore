@@ -4,5 +4,6 @@
 *.swp
 
 # Env files (belt-and-suspenders; subfolders also ignore these)
-**/.env
 **/.env.local
+config.bat
+node_modules
